@@ -1,106 +1,85 @@
 import 'package:flutter/material.dart';
 
-class DecisionTreeScreen extends StatefulWidget {
+class DecisionTreeScreen extends StatelessWidget {
   const DecisionTreeScreen({super.key});
-
-  @override
-  State<DecisionTreeScreen> createState() => _DecisionTreeScreenState();
-}
-
-class _DecisionTreeScreenState extends State<DecisionTreeScreen> {
-  int _currentStep = 0;
-  final List<Map<String, dynamic>> _treeSteps = [
-    {
-      'title': 'Step 1',
-      'description': 'What is your query about?',
-      'options': ['Option A', 'Option B', 'Option C'],
-    },
-    {
-      'title': 'Step 2',
-      'description': 'Select your preference',
-      'options': ['Choice 1', 'Choice 2', 'Choice 3'],
-    },
-    {
-      'title': 'Complete',
-      'description': 'Decision tree completed successfully!',
-      'options': [],
-    },
-  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Decision Tree'),
-        centerTitle: true,
+        title: const Text('Pathfinder Decision Tree'),
+        backgroundColor: const Color(0xFF0F172A),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              _treeSteps[_currentStep]['title'],
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
+            Expanded(
+              child: _buildOptionCard(
+                context,
+                title: 'Cadet Pilot Program',
+                budget: '₹1 Cr+ Budget / Loan',
+                benefits: [
+                  'Direct airline seat reserved',
+                  'Streamlined integrated package',
+                  'Easier bank financing approval',
+                ],
+                tagColor: Colors.amber,
               ),
             ),
             const SizedBox(height: 16),
-            Text(
-              _treeSteps[_currentStep]['description'],
-              style: const TextStyle(
-                fontSize: 16,
+            Expanded(
+              child: _buildOptionCard(
+                context,
+                title: 'Traditional Pathway',
+                budget: 'Budget under ₹70-80 Lakhs',
+                benefits: [
+                  'Flexible pay-as-you-go stages',
+                  'Freedom to fly anywhere globally',
+                  'Complete pacing control',
+                ],
+                tagColor: Colors.blueAccent,
               ),
             ),
-            const SizedBox(height: 24),
-            if (_treeSteps[_currentStep]['options'].isNotEmpty)
-              Expanded(
-                child: ListView.builder(
-                  itemCount: _treeSteps[_currentStep]['options'].length,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 12.0),
-                      child: ElevatedButton(
-                        onPressed: () {
-                          if (_currentStep < _treeSteps.length - 1) {
-                            setState(() {
-                              _currentStep++;
-                            });
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          alignment: Alignment.centerLeft,
-                        ),
-                        child: Text(_treeSteps[_currentStep]['options'][index]),
-                      ),
-                    );
-                  },
-                ),
-              )
-            else
-              Expanded(
-                child: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildOptionCard(
+    BuildContext context, {
+    required String title,
+    required String budget,
+    required List<String> benefits,
+    required Color tagColor,
+  }) {
+    return Card(
+      color: const Color(0xFF1E293B),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(color: tagColor, borderRadius: BorderRadius.circular(8)),
+              child: Text(budget, style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+            ),
+            const SizedBox(height: 12),
+            Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            const Divider(height: 20),
+            ...benefits.map((b) => Padding(
+                  padding: const EdgeInsets.only(bottom: 6.0),
+                  child: Row(
                     children: [
-                      const Icon(
-                        Icons.check_circle,
-                        size: 64,
-                        color: Colors.green,
-                      ),
-                      const SizedBox(height: 16),
-                      ElevatedButton(
-                        onPressed: () {
-                          Navigator.pop(context);
-                        },
-                        child: const Text('Back to Dashboard'),
-                      ),
+                      const Icon(Icons.check_circle_outline, size: 18, color: Colors.green),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(b)),
                     ],
                   ),
-                ),
-              ),
+                )),
           ],
         ),
       ),
